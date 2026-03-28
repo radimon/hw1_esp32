@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>AIoT 數據模擬器</h1>
+    <p id="status">正在傳送數據...</p>
+
+    <script>
+        function sendData() {
+            const temp = (Math.random() * 10 + 20).toFixed(2); // 模擬 20-30 度
+            const hum = (Math.random() * 20 + 50).toFixed(2);  // 模擬 50-70% 濕度
+
+            fetch('http://127.0.0.1:5000/update_sensor', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ temperature: temp, humidity: hum })
+            })
+            .then(res => console.log('Data sent:', temp, hum))
+            .catch(err => console.error('Error:', err));
+        }
+
+        // 每 2 秒執行一次
+        setInterval(sendData, 2000);
+    </script>
+</body>
+</html>
